@@ -31,9 +31,9 @@ Check the export names against the copied files. They can move between library v
 ## Buttons
 
 ```tsx
-// A link styled as glass: asChild keeps <Link> as the element.
+// A link styled as glass: asChild keeps the router's <Link> as the element.
 <GlassButton asChild material="tinted" className="bg-[#c9de7e] text-[#23261f]">
-  <Link href="#showtimes">Book tickets</Link>
+  <Link href="/checkout">Book tickets</Link>
 </GlassButton>
 <GlassButton size="sm" onClick={clear}>Clear filters</GlassButton>
 ```

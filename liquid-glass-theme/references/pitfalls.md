@@ -1,6 +1,6 @@
 # Pitfalls: symptom → cause → fix
 
-Every row was met while converting a real Next.js 16 site. Fix the host site, never the library.
+Every row was met while converting a real site. Fix the host site, never the library.
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -11,7 +11,7 @@ Every row was met while converting a real Next.js 16 site. Fix the host site, ne
 | Canvas-based control (date reel, slider) shrinks to 0 | `canvas { max-width: 100% }` in a zero-width cell | Same as the SVG fix: no max-width on canvas |
 | Hover text turns white and vanishes on a light card | `dark:` follows OS dark mode | `@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));` + `dark` on `<html>`, `light` on light surfaces |
 | Tint class ignored (glass stays white) | Site rule for that element sets `background` and is un-layered | Put the tint colour in the site's rule (`.slot.slot--glass { background: #23261f }`) |
-| Console: CORS / tainted canvas errors; posters don't bend through glass | Engine reads cross-origin images | Same-origin rewrite proxy in `next.config.ts` |
+| Console: CORS / tainted canvas errors; images don't bend through glass | Engine reads cross-origin images | Serve them same-origin through a proxy or rewrite (see frameworks.md) |
 | `<MenuGroupLabel> must be used inside <MenuGroup>` crash on open | `GlassMenuLabel` placed directly in `GlassMenuContent` | Wrap label + items in `GlassMenuGroup` |
 | Checkboxes inside a popover look broken and dim | Popover isn't meant for a form list | Use `GlassMenu` + `GlassMenuCheckboxItem` for multi-select |
 | Date reel overflows or clips | Put inside a popover | Put `GlassDateReel` in a `GlassDialog`; give the wheels a sized wrapper (`position: relative; display: flex; height: 17rem`) |
@@ -20,12 +20,12 @@ Every row was met while converting a real Next.js 16 site. Fix the host site, ne
 | Navbar overflows at 390px | `md` sizes | `size={narrow ? 'sm' : 'md'}`, hide text labels under 640px, keep icons |
 | A 1–10 tab row runs past a phone dialog | Fixed item widths | On phones swap to − / + buttons around `GlassCounter` |
 | Accordion triggers have ragged widths | Pills size to their text by design | Leave it, or keep questions similar in length |
-| Page-specific CSS keeps applying after navigating back | Next keeps the old page hidden in the DOM (Activity) | Flag on `<html>` set/cleared in an effect, not `:has()` |
+| Page-specific CSS keeps applying after navigating back | The router keeps the old page hidden in the DOM (Next.js does this) | Flag on `<html>` set/cleared in an effect, not `:has()` |
 
 ## Checking for the class-name collision
 
 ```bash
-grep -oE '^\.[a-z-]+' src/app/globals.css | sort -u \
+grep -oE '^\.[a-z-]+' path/to/global.css | sort -u \
   | grep -xE '\.(grid|flex|hidden|block|inline|container|table|contents|relative|absolute|fixed|sticky|static|isolate|truncate|underline|uppercase|lowercase|capitalize|italic|visible|invisible|border|rounded|shadow|ring|outline|transition|transform|filter|blur|grow|shrink|order-[0-9]+)'
 ```
 Any hit is a class the library also uses as a utility. Rename it on the site side.
