@@ -1,4 +1,4 @@
-# claude-skills
+# liquidify-ui-skill
 
 Claude Code skills, one folder each.
 
@@ -11,14 +11,14 @@ Claude Code skills, one folder each.
 Into one project (`.claude/skills/` there) or for every project (`~/.claude/skills/`):
 
 ```bash
-git clone https://github.com/CodyBrat/claude-skills.git
-cp -R claude-skills/liquid-glass-theme ~/.claude/skills/
+git clone https://github.com/CodyBrat/liquidify-ui-skill.git
+cp -R liquidify-ui-skill/liquid-glass-theme ~/.claude/skills/
 ```
 
 Or with the skills CLI:
 
 ```bash
-npx skills add https://github.com/CodyBrat/claude-skills --skill liquid-glass-theme
+npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquid-glass-theme
 ```
 
 Then ask Claude for "the glass theme" or to "use the liquid-glass-theme skill". It also picks the skill up when a request matches its description.
