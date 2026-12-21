@@ -9,6 +9,7 @@
     "preview": "node scripts/build-site.mjs && cd _site && python3 -m http.server 8000"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "marked": "18.4.2"
   }
 }

@@ -8,6 +8,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
+import { build as bundle } from 'esbuild';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
@@ -59,7 +60,7 @@ function render(markdown) {
         return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${text}</h${depth}>\n`;
       },
       code({ text, lang }) {
-        return `<div class="code glass"><button class="code__copy" type="button">Copy</button><pre><code${lang ? ` class="language-${esc(lang)}"` : ''}>${esc(text)}</code></pre></div>\n`;
+        return `<div class="code plain"><button class="code__copy" type="button">Copy</button><pre><code${lang ? ` class="language-${esc(lang)}"` : ''}>${esc(text)}</code></pre></div>\n`;
       },
       codespan({ text }) {
         const raw = text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
@@ -89,8 +90,8 @@ function splitFrontMatter(md) {
 }
 
 const dock = (current) => `<header class="top">
-  <nav class="dock glass" aria-label="Primary">
-    <a class="dock__mark" href="index.html" aria-label="liquidify home">/liquidify</a>
+  <nav class="dock glass" aria-label="Primary" data-glass="clear" data-glass-tint="0.6" data-glass-frost="4">
+    <a class="dock__mark" href="index.html" aria-label="liquidify home" data-glass="tinted" data-glass-interactive>/liquidify</a>
     <a href="skill.html"${current ? ' aria-current="page"' : ''}>Docs</a>
     <a href="index.html#install">Install</a>
     <a href="${repo}" rel="noopener">GitHub</a>
@@ -99,10 +100,10 @@ const dock = (current) => `<header class="top">
 
 function pageHtml(page, bodyHtml, description, rawPath) {
   const nav = pages
-    .map((p) => `<li><a href="${p.slug}.html"${p.slug === page.slug ? ' aria-current="page"' : ''}>${esc(p.nav)}</a></li>`)
+    .map((p) => `<li><a href="${p.slug}.html"${p.slug === page.slug ? ' aria-current="page" data-glass="tinted"' : ''}>${esc(p.nav)}</a></li>`)
     .join('\n        ');
   const search = page.search
-    ? `<div class="search glass"><label for="filter">Find a symptom</label><input id="filter" type="search" placeholder="flat colour, tainted, jumps, unreadable…" autocomplete="off" /><p class="search__count" aria-live="polite"></p></div>`
+    ? `<div class="search plain"><label for="filter">Find a symptom</label><input id="filter" type="search" placeholder="flat colour, tainted, jumps, unreadable…" autocomplete="off" /><p class="search__count" aria-live="polite"></p></div>`
     : '';
   return `<!doctype html>
 <html lang="en">
@@ -125,21 +126,21 @@ function pageHtml(page, bodyHtml, description, rawPath) {
 ${dock(true)}
 <div class="doc-layout">
   <aside class="sidebar">
-    <nav class="sidebar__nav glass" aria-label="Skill files">
+    <nav class="sidebar__nav plain" aria-label="Skill files">
       <ul>
         ${nav}
       </ul>
       <div class="sidebar__actions">
-        <a class="pill pill--accent" href="liquidify-skill.zip" download>Download skill (.zip)</a>
-        <button class="pill" type="button" data-copy-url="raw/SKILL.md">Copy SKILL.md</button>
+        <a class="pill pill--accent" href="liquidify-skill.zip" download data-glass="tinted" data-glass-interactive>Download skill (.zip)</a>
+        <button class="pill" type="button" data-copy-url="raw/SKILL.md" data-glass="clear" data-glass-interactive><span class="label">Copy SKILL.md</span></button>
       </div>
     </nav>
   </aside>
   <main id="doc" class="doc">
     <div class="doc__tools">
-      <button class="pill" type="button" data-copy-url="${rawPath}">Copy page as Markdown</button>
-      <a class="pill" href="${rawPath}">View raw</a>
-      <a class="pill" href="${repo}/blob/main/${page.src}" rel="noopener">On GitHub</a>
+      <button class="pill" type="button" data-copy-url="${rawPath}" data-glass="clear" data-glass-interactive><span class="label">Copy page as Markdown</span></button>
+      <a class="pill" href="${rawPath}" data-glass="clear" data-glass-interactive>View raw</a>
+      <a class="pill" href="${repo}/blob/main/${page.src}" rel="noopener" data-glass="clear" data-glass-interactive>On GitHub</a>
     </div>
     ${search}
     <article class="prose">
@@ -151,6 +152,7 @@ ${bodyHtml}
   <p>Generated from <a href="${repo}/blob/main/${page.src}" rel="noopener"><code>${esc(page.src)}</code></a>. Glass components by <a href="https://liquidglass.onemorethink.dev/docs" rel="noopener">Liquid Glass</a>. <a href="${repo}/blob/main/LICENSE" rel="noopener">MIT</a>.</p>
 </footer>
 <script src="main.js" defer></script>
+<script type="module" src="glass.js"></script>
 </body>
 </html>
 `;
@@ -160,9 +162,10 @@ ${bodyHtml}
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
-// Landing page, styles, script and assets from docs/ (Markdown there becomes pages, not files).
+// Landing page, styles, script and assets from docs/ (Markdown there becomes pages, and the
+// glass boot script is bundled below: neither is copied as it is).
 for (const entry of await readdir(path.join(root, 'docs'), { withFileTypes: true })) {
-  if (entry.isFile() && entry.name.endsWith('.md')) continue;
+  if (entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.ts'))) continue;
   if (entry.name.startsWith('.')) continue;
   await cp(path.join(root, 'docs', entry.name), path.join(out, entry.name), { recursive: true });
 }
@@ -183,5 +186,25 @@ for (const page of pages) {
 // The skill as a download: liquidify/SKILL.md + references/, ready to drop into a skills folder.
 execFileSync('zip', ['-qr', '-X', path.join(out, 'liquidify-skill.zip'), 'liquidify', '-x', '*.DS_Store'], { cwd: path.join(root, 'skills') });
 
+// The site's glass is the skill's own code: take each named code block (```ts // engine.ts …)
+// out of the reference Markdown, then bundle docs/glass-boot.ts with it into glass.js.
+const work = path.join(root, '_build');
+await rm(work, { recursive: true, force: true });
+await mkdir(path.join(work, 'glass'), { recursive: true });
+const extracted = [];
+for (const file of await readdir(path.join(skillDir, 'references'))) {
+  const md = await readFile(path.join(skillDir, 'references', file), 'utf8');
+  for (const [, name, code] of md.matchAll(/```tsx?\n\/\/ ([\w.]+\.ts)\n([\s\S]*?)\n```/g)) {
+    await writeFile(path.join(work, 'glass', name), code + '\n');
+    extracted.push(name);
+  }
+}
+for (const need of ['attach.ts', 'engine.ts', 'shader.ts', 'backdrop.ts', 'spring.ts']) {
+  if (!extracted.includes(need)) throw new Error(`The skill has no code block for ${need}: the site's glass cannot be built.`);
+}
+await cp(path.join(root, 'docs', 'glass-boot.ts'), path.join(work, 'boot.ts'));
+await bundle({ entryPoints: [path.join(work, 'boot.ts')], bundle: true, format: 'esm', minify: true, target: 'es2020', outfile: path.join(out, 'glass.js'), logLevel: 'warning' });
+await rm(work, { recursive: true, force: true });
+
 await writeFile(path.join(out, '.nojekyll'), '');
-console.log(`Built ${pages.length} pages, raw files and liquidify-skill.zip into _site/`);
+console.log(`Built ${pages.length} pages, raw files, liquidify-skill.zip and glass.js (from the skill's ${extracted.length} code files) into _site/`);

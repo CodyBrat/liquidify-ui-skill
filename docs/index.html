@@ -31,8 +31,8 @@
 </div>
 
 <header class="top">
-  <nav class="dock glass" aria-label="Primary">
-    <a class="dock__mark" href="#main" aria-label="liquidify home">/liquidify</a>
+  <nav class="dock glass" aria-label="Primary" data-glass="clear" data-glass-tint="0.6" data-glass-frost="4">
+    <a class="dock__mark" href="#main" aria-label="liquidify home" data-glass="tinted" data-glass-interactive>/liquidify</a>
     <a href="#what">What</a>
     <a href="skill.html">Docs</a>
     <a href="#install">Install</a>
@@ -45,11 +45,11 @@
     <h1 class="hero__title">You built it.<br />Now make it <span class="hero__glass">glass.</span></h1>
     <p class="hero__sub">An agent skill that teaches your agent to <strong>build real liquid glass</strong> into your app from scratch, then turn the navbar, buttons, tabs, cards, dialogs and menus into it, with a colour theme that holds it all together. One command.</p>
 
-    <div class="cmd glass" data-copy="npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquidify">
+    <div class="cmd glass" data-glass="clear" data-glass-tint="0.45" data-copy="npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquidify">
       <code><span class="cmd__prompt">$</span> npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquidify</code>
-      <button class="cmd__copy" type="button">Copy</button>
+      <button class="cmd__copy" type="button" data-glass="tinted" data-glass-interactive><span class="label">Copy</span></button>
     </div>
-    <p class="hero__then">Then, in any React project: <code>/liquidify</code></p>
+    <p class="hero__then">Then, in your app: <code>/liquidify</code>. Everything on this page that you can press is that glass.</p>
   </section>
 
   <!-- Screenshots go here later: a gallery of the glass UI in a real app.
@@ -63,35 +63,35 @@
     <h2 id="what-title">Everything you click becomes glass</h2>
     <p class="lede">Not a blur filter. Your agent builds a WebGL2 engine that bends whatever sits behind each control, and the controls stay real, accessible DOM.</p>
     <ul class="chips">
-      <li class="glass">Navbar &amp; dock</li>
-      <li class="glass">Buttons</li>
-      <li class="glass">Tabs</li>
-      <li class="glass">Menus</li>
-      <li class="glass">Dropdowns</li>
-      <li class="glass">Selects</li>
-      <li class="glass">Search</li>
-      <li class="glass">Dialogs</li>
-      <li class="glass">Inputs</li>
-      <li class="glass">Accordions</li>
-      <li class="glass">Badges</li>
-      <li class="glass">Toasts</li>
-      <li class="glass">Sliders</li>
-      <li class="glass">Switches</li>
-      <li class="glass">Checkboxes</li>
-      <li class="glass">Slide to confirm</li>
-      <li class="glass">Date reel</li>
-      <li class="glass chip--accent">Success sweep</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Navbar &amp; dock</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Buttons</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Tabs</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Menus</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Dropdowns</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Selects</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Search</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Dialogs</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Inputs</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Accordions</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Badges</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Toasts</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Sliders</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Switches</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Checkboxes</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Slide to confirm</li>
+      <li class="glass" data-glass="clear" data-glass-tint="0.3">Date reel</li>
+      <li class="glass chip--accent" data-glass="tinted">Success sweep</li>
     </ul>
   </section>
 
   <section id="how" class="how" aria-labelledby="how-title">
     <h2 id="how-title">What happens when you run it</h2>
     <ol class="steps">
-      <li class="glass"><h3>Reads your project</h3><p>Framework, Tailwind or not, and the CSS you already have.</p></li>
-      <li class="glass"><h3>Builds the glass</h3><p>From scratch, as your own code: a picture of the page behind each control, one shared WebGL2 engine, the glass shader, springs. No library.</p></li>
-      <li class="glass"><h3>Applies the theme</h3><p>An earthy dark base, paper-light cards, one chartreuse for the main action. Each role gets its own tint. <code>--brand</code> keeps your colours.</p></li>
-      <li class="glass"><h3>Converts the controls</h3><p>Page by page, from the navbar to the last toast.</p></li>
-      <li class="glass"><h3>Checks it in a browser</h3><p>Desktop and phone, dark and light, the console. It fixes what it sees from a list of failures met in a real app.</p></li>
+      <li class="plain"><h3>Reads your project</h3><p>Framework, Tailwind or not, and the CSS you already have.</p></li>
+      <li class="plain"><h3>Builds the glass</h3><p>From scratch, as your own code: a picture of the page behind each control, one shared WebGL2 engine, the glass shader, springs. No library.</p></li>
+      <li class="plain"><h3>Applies the theme</h3><p>An earthy dark base, paper-light cards, one chartreuse for the main action. Each role gets its own tint. <code>--brand</code> keeps your colours.</p></li>
+      <li class="plain"><h3>Converts the controls</h3><p>Page by page, from the navbar to the last toast.</p></li>
+      <li class="plain"><h3>Checks it in a browser</h3><p>Desktop and phone, dark and light, the console. It fixes what it sees from a list of failures met in a real app.</p></li>
     </ol>
   </section>
 
@@ -99,47 +99,48 @@
     <h2 id="browse-title">Browse the skill</h2>
     <p class="lede">Everything /liquidify knows, readable here: how the glass works, the tested code for each part, the design rules and the theme. Copy what you need, or grab the whole skill.</p>
     <div class="browse__grid">
-      <a class="browse__card glass" href="skill.html"><h3>The skill</h3><p>What liquid glass is, the build order, the rules that make it look right, and how to check it.</p></a>
-      <a class="browse__card glass" href="architecture.html"><h3>Engine</h3><p>One shared WebGL2 context, a canvas per control, a draw loop that stops when nothing moves.</p></a>
-      <a class="browse__card glass" href="shader.html"><h3>Shader</h3><p>Bevel, refraction, colour split, frost, rim light, press light and shadow, with every value.</p></a>
-      <a class="browse__card glass" href="backdrop.html"><h3>Page capture</h3><p>Painting the page behind the glass so the GPU can bend it. Images, CORS, when to repaint.</p></a>
-      <a class="browse__card glass" href="motion.html"><h3>Motion</h3><p>The springs: hover swell, press grow, light let in where you press.</p></a>
-      <a class="browse__card glass" href="react.html"><h3>Wiring</h3><p><code>useGlass</code>, the button and card, and porting to Vue, Svelte or plain JS.</p></a>
-      <a class="browse__card glass" href="controls.html"><h3>Controls</h3><p>Recipes for buttons, tabs, groups, toggles, dialogs, menus, inputs, toasts.</p></a>
-      <a class="browse__card glass" href="design.html"><h3>Design</h3><p>Where glass goes, sizes, spacing, choosing a control, accessibility.</p></a>
-      <a class="browse__card glass" href="theme.html"><h3>Theme</h3><p>The palette and the tint for each role. Click a colour to copy it.</p></a>
-      <a class="browse__card glass" href="pitfalls.html"><h3>Pitfalls</h3><p>Search a symptom and get the cause and the fix.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="skill.html"><h3>The skill</h3><p>What liquid glass is, the build order, the rules that make it look right, and how to check it.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="architecture.html"><h3>Engine</h3><p>One shared WebGL2 context, a canvas per control, a draw loop that stops when nothing moves.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="shader.html"><h3>Shader</h3><p>Bevel, refraction, colour split, frost, rim light, press light and shadow, with every value.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="backdrop.html"><h3>Page capture</h3><p>Painting the page behind the glass so the GPU can bend it. Images, CORS, when to repaint.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="motion.html"><h3>Motion</h3><p>The springs: hover swell, press grow, light let in where you press.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="react.html"><h3>Wiring</h3><p><code>attachGlass</code> for any page, <code>useGlass</code> for React, and Vue, Svelte and plain HTML ports.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="controls.html"><h3>Controls</h3><p>Recipes for buttons, tabs, groups, toggles, dialogs, menus, inputs, toasts.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="design.html"><h3>Design</h3><p>Where glass goes, sizes, spacing, choosing a control, accessibility.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="theme.html"><h3>Theme</h3><p>The palette and the tint for each role. Click a colour to copy it.</p></a>
+      <a class="browse__card glass" data-glass="clear" data-glass-frost="6" data-glass-tint="0.25" href="pitfalls.html"><h3>Pitfalls</h3><p>Search a symptom and get the cause and the fix.</p></a>
     </div>
     <div class="browse__actions">
-      <a class="pill pill--accent" href="liquidify-skill.zip" download>Download skill (.zip)</a>
-      <button class="pill" type="button" data-copy-url="raw/SKILL.md">Copy SKILL.md</button>
+      <a class="pill pill--accent" href="liquidify-skill.zip" download data-glass="tinted" data-glass-interactive>Download skill (.zip)</a>
+      <button class="pill" type="button" data-copy-url="raw/SKILL.md" data-glass="clear" data-glass-interactive><span class="label">Copy SKILL.md</span></button>
     </div>
   </section>
 
   <section id="install" class="install" aria-labelledby="install-title">
     <h2 id="install-title">Install</h2>
-    <div class="tabs glass" role="tablist" aria-label="Your agent">
+    <div class="tabs" role="tablist" aria-label="Your agent">
+      <span class="tabs__lens" aria-hidden="true" data-glass="tinted"></span>
       <button role="tab" id="t-any" aria-controls="p-any" aria-selected="true">Any agent</button>
       <button role="tab" id="t-claude" aria-controls="p-claude" aria-selected="false" tabindex="-1">Claude Code</button>
       <button role="tab" id="t-codex" aria-controls="p-codex" aria-selected="false" tabindex="-1">Codex</button>
     </div>
-    <div class="panel glass" role="tabpanel" id="p-any" aria-labelledby="t-any">
+    <div class="panel plain" role="tabpanel" id="p-any" aria-labelledby="t-any">
       <pre><code>npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquidify</code></pre>
       <p>Cursor, Codex, Copilot, Gemini CLI, opencode and more. Add <code>-g</code> to install it for every project.</p>
     </div>
-    <div class="panel glass" role="tabpanel" id="p-claude" aria-labelledby="t-claude" hidden>
+    <div class="panel plain" role="tabpanel" id="p-claude" aria-labelledby="t-claude" hidden>
       <pre><code>/plugin marketplace add CodyBrat/liquidify-ui-skill
 /plugin install liquidify@liquidify</code></pre>
       <p>Then run <code>/liquidify</code> inside any React project.</p>
     </div>
-    <div class="panel glass" role="tabpanel" id="p-codex" aria-labelledby="t-codex" hidden>
+    <div class="panel plain" role="tabpanel" id="p-codex" aria-labelledby="t-codex" hidden>
       <pre><code>codex plugin marketplace add CodyBrat/liquidify-ui-skill
 codex plugin add liquidify@liquidify</code></pre>
       <p>No installer at all? Copy <code>skills/liquidify/</code> into your agent's skills folder. See <a href="https://github.com/CodyBrat/liquidify-ui-skill/blob/main/docs/other-agents.md" rel="noopener">other agents</a>.</p>
     </div>
 
     <h3 class="use__title">Use it</h3>
-    <pre class="use glass"><code>/liquidify
+    <pre class="use plain"><code>/liquidify
 /liquidify the navbar and the checkout page
 /liquidify --brand     # keep your own colours
 /liquidify --check     # change nothing, report what renders wrong</code></pre>
@@ -152,5 +153,6 @@ codex plugin add liquidify@liquidify</code></pre>
 </footer>
 
 <script src="main.js" defer></script>
+<script type="module" src="glass.js"></script>
 </body>
 </html>

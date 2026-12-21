@@ -1,18 +1,22 @@
 // /liquidify launch site: copy-to-clipboard and the install tabs. No framework.
 
+// Change a button's words through its .label span, never with textContent on the button itself:
+// on a glass button that would delete the glass canvas inside it (pitfalls.md).
+const labelOf = (el) => el.querySelector(':scope > .label') ?? el;
+
 for (const box of document.querySelectorAll('[data-copy]')) {
   const button = box.querySelector('.cmd__copy');
   if (!button) continue;
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(box.dataset.copy);
-      button.textContent = 'Copied';
+      labelOf(button).textContent = 'Copied';
       button.dataset.done = '';
     } catch {
-      button.textContent = 'Select and copy';
+      labelOf(button).textContent = 'Select and copy';
     }
     setTimeout(() => {
-      button.textContent = 'Copy';
+      labelOf(button).textContent = 'Copy';
       delete button.dataset.done;
     }, 1800);
   });
@@ -47,13 +51,15 @@ tabs.forEach((tab, i) => {
 
 // ── docs pages ──
 
-const flash = (el, text, done = 'Copied') => {
+const flash = (button, text, done = 'Copied') => {
+  const el = labelOf(button);
   const before = el.textContent;
   el.textContent = text ?? done;
+  button.dataset.done = '';
   el.dataset.done = '';
   setTimeout(() => {
     el.textContent = before;
-    delete el.dataset.done;
+    delete button.dataset.done;
   }, 1600);
 };
 

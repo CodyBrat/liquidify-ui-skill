@@ -58,8 +58,10 @@ whether glass code exists already) and what you are about to build or convert.
    - `shader.ts` (`references/shader.md`)
    - `engine.ts` (`references/architecture.md`)
    - `backdrop.ts` (`references/backdrop.md`)
-   - the framework wiring, `Glass.tsx` with `useGlass`, `GlassButton`, `GlassCard`
-     (`references/react.md`; for Vue, Svelte or plain JS, follow "Other frameworks" there)
+   - `attach.ts`: `attachGlass(element, options)`, the framework-free wiring
+     (`references/react.md`)
+   - the framework layer: `Glass.tsx` with `useGlass`, `GlassButton`, `GlassCard` for React; a
+     composable, an action or a few lines of plain JS otherwise ("Other frameworks" there)
 3. **Prove it before converting anything.** Put one clear glass button over something colourful
    (stripes or an image), open it in a real browser, and check: it bends the colours at its rim,
    swells on hover, grows and lights up on press, and the console is clean. Only then go on.
@@ -105,7 +107,7 @@ In a real browser (Playwright with `--use-gl=angle --enable-unsafe-swiftshader` 
 - `references/shader.md`: every optical layer, its maths and constants, and the full shader.
 - `references/backdrop.md`: painting the page behind the glass; images, CORS, when to repaint.
 - `references/motion.md`: springs, hover, press, press light, reduced motion.
-- `references/react.md`: `useGlass`, `GlassButton`, `GlassCard`, and porting to other frameworks.
+- `references/react.md`: `attachGlass` (no framework), `useGlass`/`GlassButton`/`GlassCard` for React, and Vue, Svelte and plain HTML ports.
 - `references/controls.md`: recipes for each control (buttons, tabs, cards, dialogs, menus…).
 - `references/design.md`: where glass goes, sizes, spacing, choosing controls, accessibility.
 - `references/theme.md`: the palette and the tint for each role.
