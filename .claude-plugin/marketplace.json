@@ -1,0 +1,15 @@
+{
+  "name": "liquidify",
+  "description": "Make it glass. Turn the React app you built into refracting Liquid Glass with one command.",
+  "owner": {
+    "name": "Priyabrata Singh",
+    "url": "https://github.com/CodyBrat"
+  },
+  "plugins": [
+    {
+      "name": "liquidify",
+      "source": "./",
+      "description": "Turn the current React app into refracting Liquid Glass, with a ready colour theme. Includes /liquidify."
+    }
+  ]
+}

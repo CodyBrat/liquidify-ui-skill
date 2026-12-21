@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "liquidify",
+  "version": "0.1.0",
+  "description": "Turn any React app into refracting Liquid Glass: buttons, navbars, tabs, menus, dialogs, inputs and toasts, with a ready colour theme. Ships /liquidify.",
+  "author": {
+    "name": "Priyabrata Singh",
+    "url": "https://github.com/CodyBrat"
+  },
+  "homepage": "https://codybrat.github.io/liquidify-ui-skill/",
+  "repository": "https://github.com/CodyBrat/liquidify-ui-skill",
+  "license": "MIT",
+  "keywords": [
+    "liquid-glass",
+    "glass",
+    "ui",
+    "theme",
+    "react",
+    "tailwind",
+    "webgl",
+    "skill"
+  ]
+}

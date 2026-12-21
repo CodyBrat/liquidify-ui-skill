@@ -1,0 +1,4 @@
+# Symlinks: never subject to text/EOL normalization
+.agents/skills/liquidify -text
+.claude/skills/liquidify -text
+.opencode/skills/liquidify -text

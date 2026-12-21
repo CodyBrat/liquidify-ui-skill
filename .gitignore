@@ -1,0 +1,11 @@
+# OS / editor cruft
+.DS_Store
+**/.DS_Store
+
+# Node
+node_modules/
+
+# Local machine config (the skill symlinks under .claude/, .agents/, .opencode/ are committed)
+.claude/settings.local.json
+skills-lock.json
+.playwright-mcp/

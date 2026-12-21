@@ -1,9 +1,24 @@
 ---
-name: liquid-glass-theme
-description: Give any React web app a refracting Liquid Glass theme. It uses the Liquid Glass component library (liquidglass.onemorethink.dev, one WebGL2 engine, Tailwind v4, @ui-sdk) and a ready colour theme, and turns buttons, navbars, tabs, menus, selects, search, dialogs, inputs, accordions, badges, toasts, sliders and switches into glass. Works with Next.js, Vite, React Router/Remix and Astro React islands, including sites that already have their own CSS. Use when someone asks for "the glass theme", "liquid glass", "glass UI", "Apple-style glass", or to use the liquid-glass-theme skill. Also use when glass components render wrong: empty icons, white boxes in inputs, controls stretched across the screen, text that disappears on hover, images that don't refract, CORS errors in the console.
+name: liquidify
+description: Give any React web app a refracting Liquid Glass theme. It uses the Liquid Glass component library (liquidglass.onemorethink.dev, one WebGL2 engine, Tailwind v4, @ui-sdk) and a ready colour theme, and turns buttons, navbars, tabs, menus, selects, search, dialogs, inputs, accordions, badges, toasts, sliders and switches into glass. Works with Next.js, Vite, React Router/Remix and Astro React islands, including sites that already have their own CSS. Use when someone says "/liquidify", "liquidify this", asks for "the glass theme", "liquid glass", "glass UI", "Apple-style glass", or wants their app to look like glass. Also use when glass components render wrong: empty icons, white boxes in inputs, controls stretched across the screen, text that disappears on hover, images that don't refract, CORS errors in the console.
 ---
 
-# Liquid Glass theme for any React app
+# /liquidify
+
+Make it glass. Turn the app in this project into refracting Liquid Glass, in one pass.
+
+## Invocation
+
+- `/liquidify`: the whole app, with the theme in `references/theme.md`.
+- `/liquidify <page, folder or component>`: only that part.
+- `/liquidify --brand`: keep the project's own brand colours; only the role mapping in
+  `references/theme.md` applies.
+- `/liquidify --check`: change nothing. Run the verification step and report what renders wrong,
+  with fixes from `references/pitfalls.md`.
+
+Before editing, tell the user in one or two lines what you found (framework, Tailwind or not,
+existing CSS) and what you are about to convert.
+
 
 This skill turns an app's controls into real refracting glass and gives them a consistent
 colour theme. Each control stays ordinary accessible DOM (built on `@ui-sdk`). One shared
