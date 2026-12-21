@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "liquidify",
-  "version": "0.1.0",
-  "description": "Turn any React app into refracting Liquid Glass: buttons, navbars, tabs, menus, dialogs, inputs and toasts, with a ready colour theme. Ships /liquidify.",
+  "version": "0.2.0",
+  "description": "Build real refracting liquid glass into any web app from scratch: one WebGL2 engine, a DOM-painted backdrop, a glass shader and springs, then turn buttons, navbars, tabs, cards, dialogs and menus into glass with a ready colour theme. Ships /liquidify.",
   "author": {
     "name": "Priyabrata Singh",
     "url": "https://github.com/CodyBrat"
@@ -13,11 +13,11 @@
   "keywords": [
     "liquid-glass",
     "glass",
+    "webgl",
+    "shader",
     "ui",
     "theme",
     "react",
-    "tailwind",
-    "webgl",
     "skill"
   ]
 }

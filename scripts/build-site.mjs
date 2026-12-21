@@ -18,9 +18,14 @@ const site = 'https://codybrat.github.io/liquidify-ui-skill/';
 /** Pages in sidebar order. `src` is relative to the repo root. */
 const pages = [
   { slug: 'skill', src: 'skills/liquidify/SKILL.md', nav: 'The skill', title: '/liquidify: the skill' },
+  { slug: 'architecture', src: 'skills/liquidify/references/architecture.md', nav: 'Engine', title: 'Engine' },
+  { slug: 'shader', src: 'skills/liquidify/references/shader.md', nav: 'Shader', title: 'Shader' },
+  { slug: 'backdrop', src: 'skills/liquidify/references/backdrop.md', nav: 'Page capture', title: 'Page capture' },
+  { slug: 'motion', src: 'skills/liquidify/references/motion.md', nav: 'Motion', title: 'Motion' },
+  { slug: 'react', src: 'skills/liquidify/references/react.md', nav: 'Wiring', title: 'Wiring' },
+  { slug: 'controls', src: 'skills/liquidify/references/controls.md', nav: 'Controls', title: 'Controls' },
+  { slug: 'design', src: 'skills/liquidify/references/design.md', nav: 'Design', title: 'Design' },
   { slug: 'theme', src: 'skills/liquidify/references/theme.md', nav: 'Theme', title: 'Theme' },
-  { slug: 'components', src: 'skills/liquidify/references/components.md', nav: 'Components', title: 'Components' },
-  { slug: 'frameworks', src: 'skills/liquidify/references/frameworks.md', nav: 'Frameworks', title: 'Frameworks' },
   { slug: 'pitfalls', src: 'skills/liquidify/references/pitfalls.md', nav: 'Pitfalls', title: 'Pitfalls', search: true },
   { slug: 'other-agents', src: 'docs/other-agents.md', nav: 'Other agents', title: 'Other agents' },
 ];
@@ -97,7 +102,7 @@ function pageHtml(page, bodyHtml, description, rawPath) {
     .map((p) => `<li><a href="${p.slug}.html"${p.slug === page.slug ? ' aria-current="page"' : ''}>${esc(p.nav)}</a></li>`)
     .join('\n        ');
   const search = page.search
-    ? `<div class="search glass"><label for="filter">Find a symptom</label><input id="filter" type="search" placeholder="icons, white rectangle, CORS, badge…" autocomplete="off" /><p class="search__count" aria-live="polite"></p></div>`
+    ? `<div class="search glass"><label for="filter">Find a symptom</label><input id="filter" type="search" placeholder="flat colour, tainted, jumps, unreadable…" autocomplete="off" /><p class="search__count" aria-live="polite"></p></div>`
     : '';
   return `<!doctype html>
 <html lang="en">

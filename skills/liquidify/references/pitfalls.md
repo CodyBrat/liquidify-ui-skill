@@ -1,31 +1,26 @@
 # Pitfalls: symptom → cause → fix
 
-Every row was met while converting a real site. Fix the host site, never the library.
+Each row was met while building and testing the glass core.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Icons missing; glass circles empty (search layers, nav glyphs) | Site reset `svg { max-width: 100% }`; inside a flex/grid cell the SVG's available width is 0 | Limit `max-width: 100%` to `img, picture, video`. Give icons an explicit `width`/`height` and `max-width: none` if needed |
-| White rectangle inside a glass input | Tailwind preflight missing (browser default input border) plus the site's global `:focus-visible` outline | Import `tailwindcss/preflight.css` in the base layer; add `.your-glass-scope input:focus-visible { outline: none; }` (the glass draws its own focus) |
-| Buttons have no padding / wrong font / odd sizes | Un-layered site resets beat layered Tailwind utilities | Wrap the site's element resets in `@layer base { … }` |
-| A control (date reel, flex row) is hundreds of pixels wide, spreads across the viewport | Site class collides with a Tailwind utility name: `.grid`, `.flex`, `.hidden`, `.container`, `.block`… The library uses those as utilities | Rename the site's class (`.grid` → `.layout-grid`). Grep the site CSS for any class that matches a Tailwind utility |
-| Canvas-based control (date reel, slider) shrinks to 0 | `canvas { max-width: 100% }` in a zero-width cell | Same as the SVG fix: no max-width on canvas |
-| Hover text turns white and vanishes on a light card | `dark:` follows OS dark mode | `@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));` + `dark` on `<html>`, `light` on light surfaces |
-| Tint class ignored (glass stays white) | Site rule for that element sets `background` and is un-layered | Put the tint colour in the site's rule (`.slot.slot--glass { background: #23261f }`) |
-| Console: CORS / tainted canvas errors; images don't bend through glass | Engine reads cross-origin images | Serve them same-origin through a proxy or rewrite (see frameworks.md) |
-| `<MenuGroupLabel> must be used inside <MenuGroup>` crash on open | `GlassMenuLabel` placed directly in `GlassMenuContent` | Wrap label + items in `GlassMenuGroup` |
-| Checkboxes inside a popover look broken and dim | Popover isn't meant for a form list | Use `GlassMenu` + `GlassMenuCheckboxItem` for multi-select |
-| Date reel overflows or clips | Put inside a popover | Put `GlassDateReel` in a `GlassDialog`; give the wheels a sized wrapper (`position: relative; display: flex; height: 17rem`) |
-| Badge text cut mid-word ("ow showing • Now") | `GlassBadge` is a ticker by design: text scrolls, still only under reduced motion | Width ≥ about 2 × (text width + 12px) so one whole word is always visible; `speed={0.25}` to calm it; keep the word short |
-| Pressing Enter after opening search does nothing | Focus stayed on the button that opened it | After opening, focus the input in an effect (`setTimeout(() => el.querySelector('input')?.focus(), 60)`) |
-| Navbar overflows at 390px | `md` sizes | `size={narrow ? 'sm' : 'md'}`, hide text labels under 640px, keep icons |
-| A 1–10 tab row runs past a phone dialog | Fixed item widths | On phones swap to − / + buttons around `GlassCounter` |
-| Accordion triggers have ragged widths | Pills size to their text by design | Leave it, or keep questions similar in length |
-| Page-specific CSS keeps applying after navigating back | The router keeps the old page hidden in the DOM (Next.js does this) | Flag on `<html>` set/cleared in an effect, not `:has()` |
-
-## Checking for the class-name collision
-
-```bash
-grep -oE '^\.[a-z-]+' path/to/global.css | sort -u \
-  | grep -xE '\.(grid|flex|hidden|block|inline|container|table|contents|relative|absolute|fixed|sticky|static|isolate|truncate|underline|uppercase|lowercase|capitalize|italic|visible|invisible|border|rounded|shadow|ring|outline|transition|transform|filter|blur|grow|shrink|order-[0-9]+)'
-```
-Any hit is a class the library also uses as a utility. Rename it on the site side.
+| Clear glass shows a flat colour where stripes, a gradient or an image should bend | The backdrop painter does not draw that element: a `repeating-*-gradient`, a conic gradient, a `::before`, a `box-shadow`, a filter | Add support to `backdrop.ts` (repeating gradients repeat their stops every period) or accept the limit. Check by drawing the back canvas on screen for one glass. |
+| Console: `SecurityError` / "tainted canvas" on `texImage2D` | A cross-origin image was drawn into the back canvas without CORS | Load painter images with `crossOrigin = 'anonymous'`, skip those that refuse, and serve your images same-origin through a rewrite (`backdrop.md`). |
+| A glass element jumps or pushes its siblings | The glass CSS forced `position: relative` over the site's `position: absolute` (a tabs lens) | Only set `position: relative` when the computed position is `static`. Keep injected rules at zero specificity with `:where()`. |
+| Glass canvas squeezed or cut off inside small hosts | The site's reset has `canvas { max-width: 100% }` | `[data-glass-canvas] { max-width: none }` |
+| Text inside the glass unreadable (white on light glass) | The tone came from the tint colour alone; thin clear glass mostly shows the backdrop | Tone = luminance of (backdrop average mixed with tint by cover). Set `data-glass-tone` and colour text from it. |
+| Frosted card nearly black on a dark page | Dark tint at 0.85 cover | 0.62 cover on dark pages, 0.85 on light. |
+| A white rectangle inside a glass input | The input's own focus outline or the browser's default border | Remove the input's outline and border inside the glass; draw the focus ring on the host's `:focus-within`. |
+| Glass blank until hovered, or stale after content changes | The back canvas was not repainted, or the loop was not woken | Repaint on mount, resize, page mutations (debounced), image/font load, and settled scroll. Call `engine.wake()` after any change. |
+| The page stutters while scrolling | Repainting every glass on every scroll event | Repaint after scroll settles (about 60 ms quiet). Only fixed/sticky glass needs it. |
+| A repaint loop: CPU busy with nothing moving | The `MutationObserver` sees the glass's own changes (canvas size, `data-glass-*`, `style.scale`) | Ignore mutations whose target is a glass canvas or a glass host; filter attributes to `class`, `style`, `src`, `hidden`. |
+| After about 16 glass controls, older ones go blank | One WebGL context per control | One shared context; copy each result out with `drawImage` (`architecture.md`). |
+| Glass jagged at the edge, or too soft | Missing antialiasing, or the wrong device pixel ratio | Mask with `smoothstep(-fwidth, fwidth, dist)`; draw at `min(devicePixelRatio, 2)` and paint the back canvas at the same ratio. |
+| Shadow cut off at the canvas edge | Not enough canvas padding below the glass | Pad about 0.75 × height below, 0.25 × at the sides; fade the shadow out 14 px before the canvas edge. |
+| Glass upside down, or bending the wrong part of the page | Mixed coordinate origins | Shader: `y = uSize.y - gl_FragCoord.y`. Upload the back canvas without a flip. Copy from `(0, glCanvas.height - h)`. |
+| Dark halo around the glass on light pages | Output not premultiplied while the context expects it | Output `vec4(rgb * a, a)` with `premultipliedAlpha: true`. |
+| Hover/press does nothing, or the host jitters | Measuring the scaled box: `getBoundingClientRect()` includes the host's `scale` | Measure from `offsetWidth`/`offsetHeight`; find the unscaled region around the scaled box's centre. |
+| The tinted colour is wrong (transparent) | The host's background was read after `data-glass-ready` made it transparent | Read the host's background colour before the first frame, and cache it. |
+| Nothing at all on some machines | WebGL2 unavailable, or the GPU context lost | `getGlassEngine()` returns `null`; the host keeps its CSS look. On `webglcontextlost`, remove canvases and `data-glass-ready`. |
+| Next.js: "window is not defined" | Glass code ran on the server | `'use client'` on the wiring file; touch `window`/`document` only inside effects; the engine getter returns `null` on the server. |
+| Glass looks grey over a plain panel | Clear glass has nothing to bend there | Use tinted glass on plain surfaces (`design.md`). |

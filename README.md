@@ -6,13 +6,19 @@
 [![/liquidify: your app, in liquid glass](docs/assets/hero.jpg)](https://codybrat.github.io/liquidify-ui-skill/)
 -->
 
-`/liquidify` is an agent skill that turns the React app you built into refracting **Liquid Glass**:
-the navbar, buttons, tabs, menus, selects, search, dialogs, inputs, accordions, badges, toasts,
-sliders and switches. It comes with a ready colour theme, so everything matches. One command,
-powered by the [Liquid Glass](https://liquidglass.onemorethink.dev/docs) component library.
+`/liquidify` is an agent skill that teaches your agent to **build** real, refracting liquid glass
+into the app you made, from scratch, with no glass library. It then turns the navbar, buttons,
+tabs, cards, dialogs, menus and other controls into glass, with a ready colour theme so everything
+matches.
 
-This isn't a blur filter. The glass is drawn by a WebGL2 engine that bends whatever sits behind
-it, and every control stays real, accessible DOM.
+This isn't a blur filter. CSS can only blur; liquid glass **bends** what's behind it. The skill
+walks your agent through the whole build:
+- a picture of the page painted behind each control;
+- one shared WebGL2 engine;
+- a glass shader with a curved bevel, refraction, colour split, frost, rim light and shadow;
+- spring physics for hover and press.
+
+Every control stays real, accessible DOM, and falls back to plain CSS without WebGL.
 
 ## Install
 
@@ -79,15 +85,18 @@ config needed.
 
 Everything the skill knows is on the website, readable without installing anything:
 the [skill](https://codybrat.github.io/liquidify-ui-skill/skill.html),
-the [theme](https://codybrat.github.io/liquidify-ui-skill/theme.html) (click a colour to copy it),
-every [component](https://codybrat.github.io/liquidify-ui-skill/components.html) snippet,
-[framework notes](https://codybrat.github.io/liquidify-ui-skill/frameworks.html), and a searchable list of
-[pitfalls](https://codybrat.github.io/liquidify-ui-skill/pitfalls.html). You can also
+how the [engine](https://codybrat.github.io/liquidify-ui-skill/architecture.html),
+the [shader](https://codybrat.github.io/liquidify-ui-skill/shader.html) and the
+[page capture](https://codybrat.github.io/liquidify-ui-skill/backdrop.html) work, recipes for every
+[control](https://codybrat.github.io/liquidify-ui-skill/controls.html), the
+[theme](https://codybrat.github.io/liquidify-ui-skill/theme.html) (click a colour to copy it), and a
+searchable list of [pitfalls](https://codybrat.github.io/liquidify-ui-skill/pitfalls.html). You can also
 [download the skill as a .zip](https://codybrat.github.io/liquidify-ui-skill/liquidify-skill.zip).
 
 ## Use it
 
-From any React project, ask your agent:
+From any web project (React works out of the box; Vue, Svelte and plain JS get a short port), ask
+your agent:
 
 ```text
 /liquidify
@@ -105,33 +114,48 @@ Plain language works too: *"give this app the glass theme"*.
 
 ## What it does
 
-1. **Reads your project:** framework, Tailwind, and your existing CSS.
-2. **Adds the library:** copies the Liquid Glass components in unchanged and sets up Tailwind v4
-   alongside your CSS without breaking it.
-3. **Applies the theme:** a dark, earthy base with paper-light cards, and one chartreuse kept for
+1. **Reads your project:** framework, styling, where components live, and whether images come
+   from another site (they'll need to be same-origin for the glass to bend them).
+2. **Builds the glass core** in your codebase, as your own code:
+   - `spring.ts`: damped springs.
+   - `shader.ts`: the optics.
+   - `engine.ts`: one shared WebGL2 context that draws every glass and stops when nothing moves.
+   - `backdrop.ts`: paints the page behind each control.
+   - `Glass.tsx`: `useGlass`, `GlassButton`, `GlassCard`.
+3. **Proves it:** one clear glass button over something colourful, checked in a browser, before
+   anything else changes.
+4. **Applies the theme:** a dark, earthy base with paper-light cards, and one chartreuse kept for
    the main action. Each role (primary, secondary, toolbar, dark-on-light, success) gets its own
    tint. Run it with `--brand` to keep your colours instead.
-4. **Converts the controls:** buttons, navbar, tabs, menus, selects, search, dialogs, inputs,
-   accordions, badges, toasts, sliders, switches, and a success sweep for finished actions.
-5. **Checks it in a browser:** desktop and phone, OS dark and light mode, and the console. Then
-   it fixes what it sees, using a list of real failures: empty icons, white boxes in inputs,
-   controls stretched across the screen, text that vanishes on hover, images that won't refract.
+5. **Converts the controls** using the design rules: glass for controls, plain panels for layout,
+   tinted glass over flat backgrounds, sizes 32/40/48 px, at least 8 px apart.
+6. **Checks it in a browser:** desktop and phone, dark and light mode, reduced motion, WebGL off.
+   Then it fixes what it sees from a list of real failures.
+
+The reference code inside the skill was written for it and tested in a fresh app before it shipped.
 
 ## Requirements
 
 - An agent that supports Agent Skills: Claude Code, Codex CLI, opencode, Cursor, or any agent
   with custom instructions (see "Also works with")
-- A **React 19** app: Next.js, Vite, React Router/Remix, or Astro with React islands
-- Node.js 20+
-- A browser with WebGL2 (every current browser)
+- A web app. React (Next.js, Vite, React Router/Remix, Astro islands) is covered directly; Vue,
+  Svelte and plain JS get a port of one small file
+- No new dependencies: the glass is plain TypeScript and WebGL2
+- Visitors' browsers need WebGL2 for the glass (every current browser); without it, controls keep
+  their CSS look
 
 ## What's in this repo
 
 - `skills/liquidify/`: the skill
-  - `SKILL.md`: the workflow, setup and component mapping
+  - `SKILL.md`: what liquid glass is, the build order, the rules, and how to verify
+  - `references/architecture.md`: the shared engine, canvases, draw loop, fallbacks (+ `engine.ts`)
+  - `references/shader.md`: every optical layer, its maths and constants (+ `shader.ts`)
+  - `references/backdrop.md`: painting the page behind the glass, CORS, repaints (+ `backdrop.ts`)
+  - `references/motion.md`: springs, hover, press, press light, reduced motion (+ `spring.ts`)
+  - `references/react.md`: `useGlass` and components, and porting to Vue, Svelte, plain JS (+ `Glass.tsx`)
+  - `references/controls.md`: recipes for buttons, tabs, cards, dialogs, menus, inputs and more
+  - `references/design.md`: where glass goes, sizes, spacing, choosing controls, accessibility
   - `references/theme.md`: the palette and the tint for each role
-  - `references/components.md`: snippets for every component
-  - `references/frameworks.md`: Next.js, Vite, React Router/Remix and Astro specifics
   - `references/pitfalls.md`: symptom → cause → fix
 - `docs/`: the website source. The landing page is hand-written; the docs pages, raw files and
   the skill .zip are generated from `skills/liquidify/` by `scripts/build-site.mjs`
@@ -145,8 +169,11 @@ Plain language works too: *"give this app the glass theme"*.
 
 ## Credits
 
-- Glass components: [Liquid Glass](https://liquidglass.onemorethink.dev/docs) (MIT)
-- Component behaviour: [UI SDK](https://www.npmjs.com/package/@ui-sdk/react) (`@ui-sdk/core`, `@ui-sdk/react`)
+- The technique (one shared WebGL2 engine, a DOM-painted backdrop, the bevel, refraction and
+  lighting model and their tuned values) was learned by studying
+  [Liquid Glass](https://liquidglass.onemorethink.dev/docs) by bilalgursen (MIT). /liquidify
+  ships no code from it: the skill teaches the technique, and its reference code was written
+  from scratch.
 
 ## Contributing
 

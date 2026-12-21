@@ -43,7 +43,7 @@
 <main id="main">
   <section class="hero">
     <h1 class="hero__title">You built it.<br />Now make it <span class="hero__glass">glass.</span></h1>
-    <p class="hero__sub">An agent skill that turns the React app you built into refracting <strong>Liquid Glass</strong>: the navbar, buttons, tabs, menus, dialogs, inputs and toasts, with a colour theme that holds it all together. One command.</p>
+    <p class="hero__sub">An agent skill that teaches your agent to <strong>build real liquid glass</strong> into your app from scratch, then turn the navbar, buttons, tabs, cards, dialogs and menus into it, with a colour theme that holds it all together. One command.</p>
 
     <div class="cmd glass" data-copy="npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquidify">
       <code><span class="cmd__prompt">$</span> npx skills add https://github.com/CodyBrat/liquidify-ui-skill --skill liquidify</code>
@@ -61,7 +61,7 @@
 
   <section id="what" class="what" aria-labelledby="what-title">
     <h2 id="what-title">Everything you click becomes glass</h2>
-    <p class="lede">Not a blur filter. A WebGL2 engine bends whatever sits behind each control, and the controls stay real, accessible DOM.</p>
+    <p class="lede">Not a blur filter. Your agent builds a WebGL2 engine that bends whatever sits behind each control, and the controls stay real, accessible DOM.</p>
     <ul class="chips">
       <li class="glass">Navbar &amp; dock</li>
       <li class="glass">Buttons</li>
@@ -88,7 +88,7 @@
     <h2 id="how-title">What happens when you run it</h2>
     <ol class="steps">
       <li class="glass"><h3>Reads your project</h3><p>Framework, Tailwind or not, and the CSS you already have.</p></li>
-      <li class="glass"><h3>Adds the library</h3><p>Copies the Liquid Glass components in unchanged and sets up Tailwind v4 next to your CSS without breaking it.</p></li>
+      <li class="glass"><h3>Builds the glass</h3><p>From scratch, as your own code: a picture of the page behind each control, one shared WebGL2 engine, the glass shader, springs. No library.</p></li>
       <li class="glass"><h3>Applies the theme</h3><p>An earthy dark base, paper-light cards, one chartreuse for the main action. Each role gets its own tint. <code>--brand</code> keeps your colours.</p></li>
       <li class="glass"><h3>Converts the controls</h3><p>Page by page, from the navbar to the last toast.</p></li>
       <li class="glass"><h3>Checks it in a browser</h3><p>Desktop and phone, dark and light, the console. It fixes what it sees from a list of failures met in a real app.</p></li>
@@ -97,14 +97,18 @@
 
   <section id="browse" class="browse" aria-labelledby="browse-title">
     <h2 id="browse-title">Browse the skill</h2>
-    <p class="lede">Everything /liquidify knows, readable here. Copy a snippet, take the palette, look up a bug, or grab the whole skill.</p>
+    <p class="lede">Everything /liquidify knows, readable here: how the glass works, the tested code for each part, the design rules and the theme. Copy what you need, or grab the whole skill.</p>
     <div class="browse__grid">
-      <a class="browse__card glass" href="skill.html"><h3>The skill</h3><p>The workflow, the CSS setup, and which element becomes which glass component.</p></a>
+      <a class="browse__card glass" href="skill.html"><h3>The skill</h3><p>What liquid glass is, the build order, the rules that make it look right, and how to check it.</p></a>
+      <a class="browse__card glass" href="architecture.html"><h3>Engine</h3><p>One shared WebGL2 context, a canvas per control, a draw loop that stops when nothing moves.</p></a>
+      <a class="browse__card glass" href="shader.html"><h3>Shader</h3><p>Bevel, refraction, colour split, frost, rim light, press light and shadow, with every value.</p></a>
+      <a class="browse__card glass" href="backdrop.html"><h3>Page capture</h3><p>Painting the page behind the glass so the GPU can bend it. Images, CORS, when to repaint.</p></a>
+      <a class="browse__card glass" href="motion.html"><h3>Motion</h3><p>The springs: hover swell, press grow, light let in where you press.</p></a>
+      <a class="browse__card glass" href="react.html"><h3>Wiring</h3><p><code>useGlass</code>, the button and card, and porting to Vue, Svelte or plain JS.</p></a>
+      <a class="browse__card glass" href="controls.html"><h3>Controls</h3><p>Recipes for buttons, tabs, groups, toggles, dialogs, menus, inputs, toasts.</p></a>
+      <a class="browse__card glass" href="design.html"><h3>Design</h3><p>Where glass goes, sizes, spacing, choosing a control, accessibility.</p></a>
       <a class="browse__card glass" href="theme.html"><h3>Theme</h3><p>The palette and the tint for each role. Click a colour to copy it.</p></a>
-      <a class="browse__card glass" href="components.html"><h3>Components</h3><p>A working snippet for every glass component, ready to copy.</p></a>
-      <a class="browse__card glass" href="frameworks.html"><h3>Frameworks</h3><p>Next.js, Vite, React Router/Remix and Astro: what changes in each.</p></a>
-      <a class="browse__card glass" href="pitfalls.html"><h3>Pitfalls</h3><p>Search a symptom (empty icons, white boxes, CORS) and get the cause and the fix.</p></a>
-      <a class="browse__card glass" href="other-agents.html"><h3>Other agents</h3><p>Using /liquidify in agents without a skill installer.</p></a>
+      <a class="browse__card glass" href="pitfalls.html"><h3>Pitfalls</h3><p>Search a symptom and get the cause and the fix.</p></a>
     </div>
     <div class="browse__actions">
       <a class="pill pill--accent" href="liquidify-skill.zip" download>Download skill (.zip)</a>
@@ -139,12 +143,12 @@ codex plugin add liquidify@liquidify</code></pre>
 /liquidify the navbar and the checkout page
 /liquidify --brand     # keep your own colours
 /liquidify --check     # change nothing, report what renders wrong</code></pre>
-    <p class="needs">Needs a React 19 app (Next.js, Vite, React Router/Remix, or Astro with React islands) and a browser with WebGL2.</p>
+    <p class="needs">Works in any web app: React (Next.js, Vite, React Router/Remix, Astro) directly; Vue, Svelte and plain JS with a short port. No new dependencies. The glass needs WebGL2 in the browser; without it, controls keep their CSS look.</p>
   </section>
 </main>
 
 <footer class="foot">
-  <p>Glass components by <a href="https://liquidglass.onemorethink.dev/docs" rel="noopener">Liquid Glass</a>. Theme and pitfalls from building <a href="https://github.com/CodyBrat/astrix" rel="noopener">Astrix</a>. <a href="https://github.com/CodyBrat/liquidify-ui-skill/blob/main/LICENSE" rel="noopener">MIT</a>.</p>
+  <p>Technique learned from <a href="https://liquidglass.onemorethink.dev/docs" rel="noopener">Liquid Glass</a> (MIT). <a href="https://github.com/CodyBrat/liquidify-ui-skill/blob/main/LICENSE" rel="noopener">MIT</a>.</p>
 </footer>
 
 <script src="main.js" defer></script>
