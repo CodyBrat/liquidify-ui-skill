@@ -136,8 +136,6 @@ Plain language works too: *"give this app the glass theme"*.
 
 - Glass components: [Liquid Glass](https://liquidglass.onemorethink.dev/docs) (MIT)
 - Component behaviour: [UI SDK](https://www.npmjs.com/package/@ui-sdk/react) (`@ui-sdk/core`, `@ui-sdk/react`)
-- Theme and pitfalls: from building [Astrix](https://github.com/CodyBrat/astrix), a ticket
-  booking app
 
 ## Contributing
 
