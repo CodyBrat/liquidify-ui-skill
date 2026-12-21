@@ -1,0 +1,14 @@
+{
+  "name": "liquidify-ui-skill",
+  "private": true,
+  "description": "Builds the /liquidify website from the skill's own files.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "check": "node scripts/check-skill.mjs && node scripts/build-site.mjs && node scripts/check-docs.mjs",
+    "preview": "node scripts/build-site.mjs && cd _site && python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "marked": "18.4.2"
+  }
+}

@@ -75,6 +75,16 @@ config needed.
 > `git clone -c core.symlinks=true`) and Developer Mode or Administrator rights. If they don't
 > work on your system, copy `skills/liquidify/` into the agent's skill folder instead.
 
+## Browse it online
+
+Everything the skill knows is on the website, readable without installing anything:
+the [skill](https://codybrat.github.io/liquidify-ui-skill/skill.html),
+the [theme](https://codybrat.github.io/liquidify-ui-skill/theme.html) (click a colour to copy it),
+every [component](https://codybrat.github.io/liquidify-ui-skill/components.html) snippet,
+[framework notes](https://codybrat.github.io/liquidify-ui-skill/frameworks.html), and a searchable list of
+[pitfalls](https://codybrat.github.io/liquidify-ui-skill/pitfalls.html). You can also
+[download the skill as a .zip](https://codybrat.github.io/liquidify-ui-skill/liquidify-skill.zip).
+
 ## Use it
 
 From any React project, ask your agent:
@@ -123,14 +133,15 @@ Plain language works too: *"give this app the glass theme"*.
   - `references/components.md`: snippets for every component
   - `references/frameworks.md`: Next.js, Vite, React Router/Remix and Astro specifics
   - `references/pitfalls.md`: symptom → cause → fix
-- `docs/`: the launch site (GitHub Pages)
+- `docs/`: the website source. The landing page is hand-written; the docs pages, raw files and
+  the skill .zip are generated from `skills/liquidify/` by `scripts/build-site.mjs`
 - `plugin.json`: portable Agent Plugins manifest
 - `.claude-plugin/`: Claude Code manifest and marketplace catalogue
 - `.codex-plugin/`: Codex manifest
 - `.claude/skills/liquidify/`, `.agents/skills/liquidify/`, `.opencode/skills/liquidify/`:
   symlinks → `skills/liquidify/`
-- `scripts/`: sanity checks run by CI
-- `.github/`: CI workflow and `CODEOWNERS` (every change needs the maintainer's review)
+- `scripts/`: the site build and the sanity checks run by CI
+- `.github/`: CI, the website deploy, and `CODEOWNERS` (every change needs the maintainer's review)
 
 ## Credits
 

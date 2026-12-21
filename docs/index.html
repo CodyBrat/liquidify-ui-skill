@@ -34,7 +34,7 @@
   <nav class="dock glass" aria-label="Primary">
     <a class="dock__mark" href="#main" aria-label="liquidify home">/liquidify</a>
     <a href="#what">What</a>
-    <a href="#how">How</a>
+    <a href="skill.html">Docs</a>
     <a href="#install">Install</a>
     <a href="https://github.com/CodyBrat/liquidify-ui-skill" rel="noopener">GitHub</a>
   </nav>
@@ -93,6 +93,23 @@
       <li class="glass"><h3>Converts the controls</h3><p>Page by page, from the navbar to the last toast.</p></li>
       <li class="glass"><h3>Checks it in a browser</h3><p>Desktop and phone, dark and light, the console. It fixes what it sees from a list of failures met in a real app.</p></li>
     </ol>
+  </section>
+
+  <section id="browse" class="browse" aria-labelledby="browse-title">
+    <h2 id="browse-title">Browse the skill</h2>
+    <p class="lede">Everything /liquidify knows, readable here. Copy a snippet, take the palette, look up a bug, or grab the whole skill.</p>
+    <div class="browse__grid">
+      <a class="browse__card glass" href="skill.html"><h3>The skill</h3><p>The workflow, the CSS setup, and which element becomes which glass component.</p></a>
+      <a class="browse__card glass" href="theme.html"><h3>Theme</h3><p>The palette and the tint for each role. Click a colour to copy it.</p></a>
+      <a class="browse__card glass" href="components.html"><h3>Components</h3><p>A working snippet for every glass component, ready to copy.</p></a>
+      <a class="browse__card glass" href="frameworks.html"><h3>Frameworks</h3><p>Next.js, Vite, React Router/Remix and Astro: what changes in each.</p></a>
+      <a class="browse__card glass" href="pitfalls.html"><h3>Pitfalls</h3><p>Search a symptom (empty icons, white boxes, CORS) and get the cause and the fix.</p></a>
+      <a class="browse__card glass" href="other-agents.html"><h3>Other agents</h3><p>Using /liquidify in agents without a skill installer.</p></a>
+    </div>
+    <div class="browse__actions">
+      <a class="pill pill--accent" href="liquidify-skill.zip" download>Download skill (.zip)</a>
+      <button class="pill" type="button" data-copy-url="raw/SKILL.md">Copy SKILL.md</button>
+    </div>
   </section>
 
   <section id="install" class="install" aria-labelledby="install-title">

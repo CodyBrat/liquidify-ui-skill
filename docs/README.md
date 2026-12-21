@@ -1,27 +1,30 @@
-# /liquidify: site
+# /liquidify: website
 
-The static launch page for `/liquidify`. Plain HTML/CSS/JS, no framework, no build step. This
-folder is the GitHub Pages deploy root.
+The source of the /liquidify website. Plain HTML/CSS/JS, no framework.
 
-## Local preview
+- `index.html`, `styles.css`, `main.js`, `assets/`: written by hand (the landing page and the
+  shared styles and scripts).
+- The docs pages (`skill.html`, `theme.html`, `components.html`, `frameworks.html`,
+  `pitfalls.html`, `other-agents.html`) are **generated** from the skill's own Markdown by
+  `scripts/build-site.mjs`, so the site can never drift from the skill. Edit the Markdown, not
+  the pages.
+- The build also publishes `raw/` (every skill file as plain Markdown, for copy buttons and for
+  agents that read files by URL) and `liquidify-skill.zip` (the skill folder, ready to drop into
+  a skills directory).
+
+## Build and preview
 
 ```bash
-python3 -m http.server 8000
-open http://localhost:8000
+npm ci --ignore-scripts
+npm run preview        # builds into _site/ and serves it at http://localhost:8000
+npm run check          # skill check + build + link check (what CI runs)
 ```
-
-## Sanity check
-
-```bash
-node ../scripts/check-docs.mjs
-```
-
-This checks that every local link and asset path in `index.html` exists.
 
 ## Deploy (GitHub Pages)
 
-In the repo's **Settings → Pages**, set the source to **Deploy from a branch**, branch `main`,
-folder **`/docs`**. The site is then served at https://codybrat.github.io/liquidify-ui-skill/.
+`.github/workflows/pages.yml` builds and publishes the site on every push to `main`. One-time
+setup: **Settings → Pages → Source: GitHub Actions**. The site is then served at
+https://codybrat.github.io/liquidify-ui-skill/.
 
 ## Adding screenshots
 

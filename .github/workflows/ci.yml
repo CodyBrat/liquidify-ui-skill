@@ -1,8 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
@@ -21,9 +19,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Verify the skill, symlinks and manifests
-        run: node scripts/check-skill.mjs
+      - name: Install
+        run: npm ci --ignore-scripts
 
-      - name: Verify docs links
-        run: node scripts/check-docs.mjs
+      - name: Check the skill, build the site, check its links
+        run: npm run check
